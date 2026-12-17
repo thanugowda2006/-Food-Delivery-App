@@ -3,8 +3,7 @@ name: Food Delivery CI Pipeline
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
 
   workflow_dispatch:
 
@@ -16,28 +15,19 @@ jobs:
       - name: Checkout Source Code
         uses: actions/checkout@v4
 
-      - name: Check Project Files
+      - name: Verify Application Files
         run: |
-          echo "Checking application files..."
-          ls -la
-
-          test -f index.html || exit 1
-          test -f style.css || exit 1
-          test -f script.js || exit 1
-
-          echo "All application files verified successfully!"
+          test -f index.html
+          test -f style.css
+          test -f script.js
+          echo "All application files verified"
 
       - name: Generate Build Artifact
         run: |
           mkdir -p build
-
           cp index.html style.css script.js build/
-
           cd build
-
           zip -r ../Food-Delivery-App.zip .
-
-          echo "Build artifact generated successfully!"
 
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
